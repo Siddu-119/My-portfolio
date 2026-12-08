@@ -1,100 +1,95 @@
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import ProjectCard from './ProjectCard';
+import ProjectSDM from './ProjectSDM';
+import galaxyStrikePreview from '../assets/projects/galaxy-strike-preview.png';
 
-import React from 'react';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
-import Chip from '@mui/material/Chip';
-import Button from '@mui/material/Button';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Projects() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-project-card]', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        stagger: 0.15,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <Box component="section" sx={{ py: { xs: 3, md: 4 } }}>
-      <Container maxWidth="lg">
-        <Typography variant="h4" sx={{ fontWeight: 800, mb: 3 }}>
-          Projects
-        </Typography>
+    <section
+      ref={sectionRef}
+      className="border-t border-white/[0.06] bg-[#0a0a0f] px-4 py-20 sm:px-6 lg:px-8"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 text-left">
+          <span className="font-mono text-xs font-medium uppercase tracking-widest text-violet-400">
+            Selected Work
+          </span>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-3xl">
+            Projects
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+            Practical applications and web projects built with verified tools,
+            complete source code, and live deployments.
+          </p>
+        </div>
 
-        <Card variant="outlined">
-          <CardContent>
-            <Typography variant="overline" color="text.secondary">
-              Game Development Project
-            </Typography>
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+          <ProjectCard
+            category="Game Development Project"
+            title="Galaxy Strike"
+            imageSrc={galaxyStrikePreview}
+            imageAlt="Galaxy Strike live showcase website preview"
+            descriptionItems={[
+              'Developed a 2D space shooter game using Python and Pygame.',
+              'Created a 10-sector campaign with challenging enemies and 3 boss battles.',
+              'Implemented player movement, shooting mechanics, enemy attacks, and game progression.',
+            ]}
+            technologies={[
+              'Python',
+              'Pygame',
+              'React',
+              'Vite',
+              'Git',
+              'GitHub',
+              'Vercel',
+            ]}
+            highlights={[
+              'Developed a complete space shooter game with multiple levels.',
+              'Published the project source code on GitHub.',
+              'Created a dedicated showcase website for the project.',
+            ]}
+            liveDemoUrl="https://galaxy-strike-website.vercel.app/"
+            repositoryUrl="https://github.com/Siddu-119/Galaxy-Strike"
+          />
 
-            <Typography variant="h5" sx={{ fontWeight: 800, mt: 0.5 }}>
-              Galaxy Strike
-            </Typography>
-
-            <Typography variant="subtitle1" sx={{ mt: 2, fontWeight: 700 }}>
-              Description
-            </Typography>
-
-            <Stack component="ul" sx={{ pl: 2, mt: 1 }} spacing={0.5}>
-              <Typography component="li" variant="body2">
-                Developed a 2D space shooter game using Python and Pygame.
-              </Typography>
-              <Typography component="li" variant="body2">
-                Created a 10-sector campaign with challenging enemies and 3 boss battles.
-              </Typography>
-              <Typography component="li" variant="body2">
-                Implemented player movement, shooting mechanics, enemy attacks, and game progression.
-              </Typography>
-            </Stack>
-
-            <Typography variant="subtitle1" sx={{ mt: 2, fontWeight: 700 }}>
-              Technologies Used
-            </Typography>
-
-            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 1 }}>
-              {['Python', 'Pygame', 'Git', 'GitHub', 'Vercel'].map((t) => (
-                <Chip key={t} label={t} variant="outlined" />
-              ))}
-            </Stack>
-
-            <Typography variant="subtitle1" sx={{ mt: 2, fontWeight: 700 }}>
-              Highlights
-            </Typography>
-
-            <Stack component="ul" sx={{ pl: 2, mt: 1 }} spacing={0.5}>
-              <Typography component="li" variant="body2">
-                Developed a complete space shooter game with multiple levels.
-              </Typography>
-              <Typography component="li" variant="body2">
-                Published the project source code on GitHub.
-              </Typography>
-              <Typography component="li" variant="body2">
-                Created a dedicated website for the project.
-              </Typography>
-            </Stack>
-
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
-              <Button
-                variant="contained"
-                color="primary"
-                component="a"
-                href="https://galaxy-strike-website.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Live Demo
-              </Button>
-
-              <Button
-                variant="outlined"
-                color="primary"
-                component="a"
-                href="https://github.com/Siddu-119/Galaxy-Strike"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Repository
-              </Button>
-            </Stack>
-          </CardContent>
-        </Card>
-      </Container>
-    </Box>
+          <ProjectSDM />
+        </div>
+      </div>
+    </section>
   );
 }

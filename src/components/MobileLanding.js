@@ -23,62 +23,52 @@ export default function MobileLanding() {
   };
 
   return (
-    <Box sx={{ 
-      minHeight: '100vh',
-      bgcolor: '#f5f5f5',
-      pt: 2,
-      pb: 4
-    }}>
+    <Box
+      sx={{
+        minHeight: '100vh',
+        bgcolor: '#0a0a0f',
+        pt: 2,
+        pb: 4,
+      }}
+    >
       <Container maxWidth="sm">
-        {/* Header with Profile */}
-        <Card sx={{ mb: 3, borderRadius: 3, boxShadow: 2 }}>
+        <Card sx={{ mb: 3, borderRadius: 3, bgcolor: '#111118', border: '1px solid rgba(255,255,255,0.08)' }}>
           <CardContent sx={{ textAlign: 'center', py: 4 }}>
             <Avatar
               src="/ddi.jpg"
               alt="Siddu B R"
               imgProps={{ loading: 'eager', decoding: 'async' }}
-              sx={{ 
-                width: 180, 
-                height: 180, 
+              sx={{
+                width: 140,
+                height: 140,
                 mx: 'auto',
                 mb: 3,
-                border: '4px solid rgb(126, 54, 26)',
-                boxShadow: '0 6px 28px rgba(0,0,0,0.18)',
-                objectFit: 'cover'
+                border: '3px solid #8b5cf6',
+                objectFit: 'cover',
               }}
             />
-            <Typography variant="h4" sx={{ fontWeight: 800, color: '#1a237e', mb: 1 }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: '#f8fafc', mb: 1 }}>
               Siddu B R
             </Typography>
-            <Typography variant="h6" color="text.secondary" sx={{ mb: 2 }}>
-              Frontend Developer
+            <Typography variant="subtitle1" sx={{ color: '#a78bfa', mb: 2 }}>
+              BE Student | Aspiring Software Developer
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-              I craft responsive, accessible, and performant web experiences with React and modern tooling.
+            <Typography variant="body2" sx={{ color: '#94a3b8', mb: 3 }}>
+              Building responsive web interfaces and practical software applications with React.js, Java, Spring Boot, Python, and MySQL.
             </Typography>
-            
-            {/* Quick Action Buttons */}
+
             <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Button 
-                variant="contained" 
-                size="large"
+              <Button
+                variant="contained"
                 onClick={() => scrollToSection('contact')}
-                sx={{ 
-                  bgcolor: '#1a237e',
-                  '&:hover': { bgcolor: '#0d47a1' }
-                }}
+                sx={{ bgcolor: '#8b5cf6', '&:hover': { bgcolor: '#7c3aed' } }}
               >
                 Contact Me
               </Button>
-              <Button 
-                variant="outlined" 
-                size="large"
+              <Button
+                variant="outlined"
                 onClick={() => scrollToSection('projects')}
-                sx={{ 
-                  borderColor: '#1a237e',
-                  color: '#1a237e',
-                  '&:hover': { borderColor: '#0d47a1', bgcolor: 'rgba(202, 204, 228, 0.04)' }
-                }}
+                sx={{ borderColor: '#8b5cf6', color: '#c4b5fd' }}
               >
                 View Projects
               </Button>
@@ -86,22 +76,21 @@ export default function MobileLanding() {
           </CardContent>
         </Card>
 
-        {/* Quick Info Cards */}
         <Grid container spacing={2} sx={{ mb: 3 }}>
           <Grid item xs={6}>
-            <Card sx={{ borderRadius: 2, boxShadow: 1, height: '100%' }}>
+            <Card sx={{ borderRadius: 2, height: '100%', bgcolor: '#111118' }}>
               <CardContent sx={{ textAlign: 'center', py: 2 }}>
-                <LocationOnIcon sx={{ fontSize: 40, color: '#1a237e', mb: 1 }} />
+                <LocationOnIcon sx={{ fontSize: 32, color: '#8b5cf6', mb: 1 }} />
                 <Typography variant="body2" color="text.secondary">
-                  Benachigere , Gubbi Taluk,Tumkur , Karnataka,  Pincode 572223
+                  Tumkur, Karnataka, India.
                 </Typography>
               </CardContent>
             </Card>
           </Grid>
           <Grid item xs={6}>
-            <Card sx={{ borderRadius: 2, boxShadow: 1, height: '100%' }}>
+            <Card sx={{ borderRadius: 2, height: '100%', bgcolor: '#111118' }}>
               <CardContent sx={{ textAlign: 'center', py: 2 }}>
-                <PhoneIcon sx={{ fontSize: 40, color: '#1a237e', mb: 1 }} />
+                <PhoneIcon sx={{ fontSize: 32, color: '#8b5cf6', mb: 1 }} />
                 <Typography variant="body2" color="text.secondary">
                   +91 6364770595
                 </Typography>
@@ -110,38 +99,29 @@ export default function MobileLanding() {
           </Grid>
         </Grid>
 
-        {/* Social Links */}
-        <Card sx={{ borderRadius: 3, boxShadow: 2, mb: 3 }}>
+        <Card sx={{ borderRadius: 3, mb: 3, bgcolor: '#111118' }}>
           <CardContent sx={{ py: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 600, mb: 3, textAlign: 'center' }}>
+            <Typography variant="h6" sx={{ fontWeight: 600, mb: 2, textAlign: 'center' }}>
               Connect With Me
             </Typography>
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 3 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}>
               <Button
                 component="a"
-                href="https://github.com/Siddu19112007"
+                href="https://github.com/Siddu-119"
                 target="_blank"
+                rel="noopener noreferrer"
                 variant="outlined"
                 startIcon={<GitHubIcon />}
-                sx={{ 
-                  borderColor: '#333',
-                  color: '#333',
-                  '&:hover': { borderColor: '#000', bgcolor: 'rgba(0,0,0,0.04)' }
-                }}
               >
                 GitHub
               </Button>
               <Button
                 component="a"
-                href="https: www.linkedin.com/in/Siddu19112007"
+                href="https://www.linkedin.com/in/siddu-b-r-b05210385"
                 target="_blank"
+                rel="noopener noreferrer"
                 variant="outlined"
                 startIcon={<LinkedInIcon />}
-                sx={{ 
-                  borderColor: '#0077b5',
-                  color: '#0077b5',
-                  '&:hover': { borderColor: '#005885', bgcolor: 'rgba(0,119,181,0.04)' }
-                }}
               >
                 LinkedIn
               </Button>
@@ -150,11 +130,6 @@ export default function MobileLanding() {
                 href="mailto:siddu19112007@gmail.com"
                 variant="outlined"
                 startIcon={<MailOutlineIcon />}
-                sx={{ 
-                  borderColor: '#d32f2f',
-                  color: '#d32f2f',
-                  '&:hover': { borderColor: '#b71c1c', bgcolor: 'rgba(211,47,47,0.04)' }
-                }}
               >
                 Email
               </Button>
@@ -162,24 +137,19 @@ export default function MobileLanding() {
           </CardContent>
         </Card>
 
-        {/* WhatsApp Quick Contact */}
-        <Card sx={{ borderRadius: 3, boxShadow: 2, bgcolor: '#25D366', color: 'white' }}>
+        <Card sx={{ borderRadius: 3, bgcolor: '#111118', border: '1px solid rgba(139,92,246,0.3)' }}>
           <CardContent sx={{ py: 3, textAlign: 'center' }}>
-            <WhatsAppIcon sx={{ fontSize: 48, mb: 2 }} />
+            <WhatsAppIcon sx={{ fontSize: 40, mb: 1, color: '#8b5cf6' }} />
             <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
               Quick Chat on WhatsApp
             </Typography>
             <Button
               component="a"
-              href="https://wa.me/9880339147"
+              href="https://wa.me/916364770595"
               target="_blank"
+              rel="noopener noreferrer"
               variant="contained"
-              size="large"
-              sx={{ 
-                bgcolor: 'white',
-                color: '#25D366',
-                '&:hover': { bgcolor: '#f5f5f5' }
-              }}
+              sx={{ bgcolor: '#8b5cf6', '&:hover': { bgcolor: '#7c3aed' } }}
             >
               Start Chat
             </Button>

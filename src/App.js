@@ -1,16 +1,13 @@
-
 import React from 'react';
 import { useTheme, useMediaQuery } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 
 import Drawer from './components/Drawer';
 import About from './components/about';
 import Home from './components/Home';
 import Projects from './components/Projects';
-import ProjectSDM from './components/ProjectSDM';
 import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 function App() {
   const [activeSection, setActiveSection] = React.useState('home');
@@ -19,38 +16,35 @@ function App() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const profileRole =
-    '💻 Engineering Student | Passionate About Software Development | Building Ideas Into Reality 🚀';
+  const profileRole = 'BE Student | Aspiring Software Developer';
 
-  // Custom dark theme
+  // Refined dark-mode palette matching #0a0a0f + #8b5cf6 identity
   const appTheme = React.useMemo(
     () =>
       createTheme({
         palette: {
           mode: 'dark',
-          primary: { main: '#9c27b0' },
-          secondary: { main: '#ff9800' },
+          primary: { main: '#8b5cf6' },
+          secondary: { main: '#a78bfa' },
           background: {
-            default: '#1a1a1a',
-            paper: '#1e1e1e',
+            default: '#0a0a0f',
+            paper: '#111118',
           },
           text: {
-            primary: '#ffffff',
-            secondary: 'rgba(255,255,255,0.72)',
+            primary: '#f8fafc',
+            secondary: '#94a3b8',
           },
         },
         typography: {
           fontFamily:
-            'Poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+            '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         },
       }),
     []
   );
 
   const scrollToSection = (sectionId) => {
-    const section = document.querySelector(
-      `[data-section="${sectionId}"]`
-    );
+    const section = document.querySelector(`[data-section="${sectionId}"]`);
 
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
@@ -68,7 +62,7 @@ function App() {
   React.useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'about', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+      const scrollPosition = window.scrollY + 120;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.querySelector(
@@ -82,7 +76,8 @@ function App() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -94,34 +89,12 @@ function App() {
       <CssBaseline />
 
       <div
-        className="App"
+        className="App flex min-h-screen flex-col"
         style={{
-          display: 'flex',
           backgroundColor: appTheme.palette.background.default,
         }}
       >
-        {!mobileOpen && (
-          <IconButton
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{
-              position: 'fixed',
-              top: 16,
-              left: 16,
-              zIndex: 1300,
-              p: 0.5,
-              background: 'transparent',
-              '&:hover': {
-                background: 'transparent',
-              },
-            }}
-          >
-            <MenuIcon sx={{ color: '#ffffff' }} />
-          </IconButton>
-        )}
-
-        {/* Navigation Drawer */}
+        {/* Top Glassmorphic Navigation Bar & Mobile Menu */}
         <Drawer
           onSelect={(id) => scrollToSection(id)}
           activeSection={activeSection}
@@ -130,65 +103,55 @@ function App() {
             role: profileRole,
             avatarUrl: '/ddi.jpg',
           }}
-          width={320}
           mobileOpen={mobileOpen}
           onClose={handleDrawerToggle}
-          isMobile={isMobile}
-          anchor="top"
         />
 
-        <div
-          style={{
-            flex: 1,
-            marginTop: 72,
-            width: '100vw',
-            maxWidth: '100vw',
-            overflowX: 'hidden',
-            transition: 'margin 0.3s ease-in-out',
-          }}
-        >
-          {/* Home Section */}
-          <div data-section="home">
+        <main className="relative z-0 isolate w-full flex-1 pt-16">
+          {/* Home / Hero Section */}
+          <div id="home" data-section="home" className="scroll-mt-16">
             <Home />
           </div>
 
-          {/* About Section */}
-          <div data-section="about">
+          {/* About & Skills Section */}
+          <div id="about" data-section="about" className="scroll-mt-16">
             <About
               name="Siddu B R"
               role={profileRole}
               onContact={() => scrollToSection('contact')}
               onDownloadResume={() =>
-                console.log('Download resume clicked')
+                window.open('/Resume.pdf', '_blank', 'noopener,noreferrer')
               }
             />
           </div>
 
           {/* Projects Section */}
-          <div data-section="projects">
+          <div id="projects" data-section="projects" className="scroll-mt-16">
             <Projects />
-            <ProjectSDM />
           </div>
 
           {/* Contact Section */}
-          <div data-section="contact">
+          <div id="contact" data-section="contact" className="scroll-mt-16">
             <Contact
-              onPhone={() =>
-                (window.location.href = 'tel:+916364770595')
-              }
-              onEmail={() =>
-                (window.location.href = 'mailto:siddu19112007@gmail.com')
-              }
+              isMenuOpen={mobileOpen}
+              onPhone={() => {
+                window.location.href = 'tel:+916364770595';
+              }}
+              onEmail={() => {
+                window.location.href = 'mailto:siddu19112007@gmail.com';
+              }}
               onLinkedIn={() =>
                 window.open(
-                  'https://www.linkedin.com/in/Siddu B R-p-2247aa374',
+                  'https://www.linkedin.com/in/siddu-b-r-b05210385',
                   '_blank',
                   'noopener,noreferrer'
                 )
               }
             />
           </div>
-        </div>
+        </main>
+
+        <Footer />
       </div>
     </ThemeProvider>
   );
