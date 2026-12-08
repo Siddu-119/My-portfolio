@@ -9,15 +9,25 @@ gsap.registerPlugin(ScrollTrigger);
 
 const DEFAULT_SKILLS = [
   'React.js',
+  'TypeScript',
   'JavaScript',
   'HTML / CSS',
+  'Tailwind CSS',
   'Java',
   'Spring Boot',
+  'Spring Security',
+  'JWT',
   'Python',
+  'FastAPI',
+  'PyTorch',
+  'Node.js',
+  'Express',
+  'PostgreSQL',
+  'TiDB Cloud',
   'MySQL',
+  'Google Gemini API',
   'Git & GitHub',
   'Problem Solving',
-  'Debugging',
 ];
 
 const EDUCATION_ROWS = [
